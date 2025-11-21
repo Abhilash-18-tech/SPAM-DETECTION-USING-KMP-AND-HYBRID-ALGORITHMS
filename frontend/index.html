@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Spam Detector</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    :root {
+      --primary: #6366f1;
+      --secondary: #ec4899;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --dark-bg: #1f2937;
+      --light-bg: #f9fafb;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      transition: background 0.3s ease;
+    }
+
+    body.dark-mode {
+      background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+    }
+
+    body.dark-mode .container {
+      background: var(--dark-bg);
+      color: #f3f4f6;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #e5e7eb;
+    }
+
+    body.dark-mode header {
+      border-color: #374151;
+    }
+
+    h1 {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-size: 2.5em;
+      font-weight: 800;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .btn-secondary {
+      background: rgba(99, 102, 241, 0.1);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(99, 102, 241, 0.2);
+    }
+
+    .textarea-wrapper {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    body.dark-mode label {
+      color: #d1d5db;
+    }
+
+    #input {
+      width: 100%;
+      padding: 16px;
+      font-size: 15px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      resize: vertical;
+      min-height: 120px;
+      font-family: 'Courier New', monospace;
+      transition: all 0.2s ease;
+    }
+
+    body.dark-mode #input {
+      background: #374151;
+      border-color: #4b5563;
+      color: #f3f4f6;
+    }
+
+    #input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-bottom: 25px;
+    }
+
+    .stat-card {
+      background: linear-gradient(135deg, var(--primary), rgba(99, 102, 241, 0.8));
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+    }
+
+    .stat-card.danger {
+      background: linear-gradient(135deg, var(--danger), #dc2626);
+    }
+
+    .stat-card.warning {
+      background: linear-gradient(135deg, var(--warning), #d97706);
+    }
+
+    .stat-card.success {
+      background: linear-gradient(135deg, var(--success), #059669);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 3px;
+      margin-top: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 3px;
+      transition: width 0.5s ease;
+    }
+
+    .risk-badge {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 13px;
+      margin-top: 6px;
+      animation: pulse-glow 2s infinite;
+    }
+
+    .risk-badge.clean {
+      background: var(--success);
+      color: white;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+    }
+
+    .risk-badge.caution {
+      background: var(--warning);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    }
+
+    .risk-badge.suspicious {
+      background: #f97316;
+      color: white;
+      box-shadow: 0 0 20px rgba(249, 115, 22, 0.4);
+    }
+
+    .risk-badge.critical {
+      background: var(--danger);
+      color: white;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    .insight-card {
+      background: var(--light-bg);
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.3s ease;
+    }
+
+    body.dark-mode .insight-card {
+      background: #374151;
+      border-color: #4b5563;
+    }
+
+    .insight-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    /* Risk Gauge Styling */
+    .risk-gauge {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin: 15px auto;
+      border-radius: 50%;
+      background: conic-gradient(
+        var(--success) 0deg,
+        var(--warning) 90deg,
+        #f97316 180deg,
+        var(--danger) 270deg,
+        var(--danger) 360deg
+      );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .gauge-needle {
+      position: absolute;
+      width: 4px;
+      height: 45px;
+      background: white;
+      bottom: 50%;
+      transform-origin: bottom center;
+      border-radius: 2px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.3);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gauge-labels {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      padding: 10px;
+      text-shadow: 0 0 3px rgba(0,0,0,0.5);
+    }
+
+    .gauge-labels span {
+      position: absolute;
+    }
+
+    .gauge-labels span:nth-child(1) { left: 5px; top: 50%; transform: translateY(-50%); }
+    .gauge-labels span:nth-child(2) { top: 5px; left: 50%; transform: translateX(-50%); }
+    .gauge-labels span:nth-child(3) { right: 5px; top: 50%; transform: translateY(-50%); }
+    .gauge-labels span:nth-child(4) { bottom: 5px; left: 50%; transform: translateX(-50%); }
+
+    .algorithm-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: white;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      font-size: 13px;
+    }
+
+    body.dark-mode .algorithm-item {
+      background: #4b5563;
+    }
+
+    .algorithm-item.found {
+      border-left-color: var(--success);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .algorithm-item.notfound {
+      border-left-color: #ccc;
+      opacity: 0.6;
+    }
+
+    .algorithm-name {
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    body.dark-mode .algorithm-name {
+      color: #e5e7eb;
+    }
+
+    .algorithm-count {
+      background: rgba(99, 102, 241, 0.2);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    /* NEW: Suggestion and Analysis Cards */
+    .suggestion-card {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(99, 102, 241, 0.1));
+      border: 2px solid rgba(59, 130, 246, 0.3);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 12px 0;
+      border-left: 5px solid var(--primary);
+    }
+
+    body.dark-mode .suggestion-card {
+      background: rgba(59, 130, 246, 0.05);
+      border-color: rgba(99, 102, 241, 0.4);
+    }
+
+    .suggestion-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .suggestion-text {
+      font-size: 13px;
+      color: #374151;
+      line-height: 1.5;
+    }
+
+    body.dark-mode .suggestion-text {
+      color: #d1d5db;
+    }
+
+    .suggestion-before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .suggestion-before, .suggestion-after {
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-family: 'Courier New', monospace;
+    }
+
+    .suggestion-before {
+      background: rgba(239, 68, 68, 0.1);
+      border-left: 3px solid var(--danger);
+      color: #7f1d1d;
+    }
+
+    body.dark-mode .suggestion-before {
+      color: #fecaca;
+    }
+
+    .suggestion-after {
+      background: rgba(16, 185, 129, 0.1);
+      border-left: 3px solid var(--success);
+      color: #065f46;
+    }
+
+    body.dark-mode .suggestion-after {
+      color: #a7f3d0;
+    }
+
+    /* Word Frequency Chart */
+    .word-frequency-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    body.dark-mode .word-frequency-item {
+      border-bottom-color: #4b5563;
+    }
+
+    .word-frequency-item:last-child {
+      border-bottom: none;
+    }
+
+    .word-freq-label {
+      flex: 0 0 100px;
+      font-weight: 600;
+      font-size: 13px;
+      color: #374151;
+    }
+
+    body.dark-mode .word-freq-label {
+      color: #d1d5db;
+    }
+
+    .word-freq-bar {
+      flex: 1;
+      height: 20px;
+      background: rgba(99, 102, 241, 0.1);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .word-freq-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.4s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 6px;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .word-freq-count {
+      flex: 0 0 40px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--primary);
+    }
+
+    /* Text Health Metrics */
+    .health-metric {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: white;
+      border-radius: 8px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    body.dark-mode .health-metric {
+      background: #4b5563;
+    }
+
+    .health-metric-name {
+      font-weight: 600;
+      color: #374151;
+    }
+
+    body.dark-mode .health-metric-name {
+      color: #e5e7eb;
+    }
+
+    .health-metric-bar {
+      flex: 1;
+      margin: 0 15px;
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    body.dark-mode .health-metric-bar {
+      background: #374151;
+    }
+
+    .health-metric-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.4s ease;
+    }
+
+    .health-metric-fill.good {
+      background: var(--success);
+    }
+
+    .health-metric-fill.warning {
+      background: var(--warning);
+    }
+
+    .health-metric-fill.bad {
+      background: var(--danger);
+    }
+
+    .health-metric-value {
+      flex: 0 0 60px;
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Collapsible Sections */
+    .collapsible-section {
+      margin: 20px 0;
+    }
+
+    .collapsible-header {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+      border: 2px solid #e5e7eb;
+      padding: 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    body.dark-mode .collapsible-header {
+      background: rgba(99, 102, 241, 0.05);
+      border-color: #4b5563;
+    }
+
+    .collapsible-header:hover {
+      border-color: var(--primary);
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+    }
+
+    .collapsible-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: var(--light-bg);
+      border: 2px solid #e5e7eb;
+      border-top: none;
+      border-radius: 0 0 12px 12px;
+      padding: 0;
+    }
+
+    body.dark-mode .collapsible-content {
+      background: #374151;
+      border-color: #4b5563;
+    }
+
+    .collapsible-content.active {
+      padding: 20px;
+      max-height: 1000px;
+    }
+
+    .chevron {
+      transition: transform 0.2s ease;
+    }
+
+    .chevron.active {
+      transform: rotate(180deg);
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .result-section {
+      margin-top: 25px;
+    }
+
+    .result-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1f2937;
+    }
+
+    body.dark-mode .result-title {
+      color: #f3f4f6;
+    }
+
+    #out {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      background: var(--light-bg);
+      border: 2px solid #e5e7eb;
+      padding: 16px;
+      border-radius: 12px;
+      min-height: 100px;
+      line-height: 1.6;
+      font-family: 'Courier New', monospace;
+      transition: all 0.2s ease;
+    }
+
+    body.dark-mode #out {
+      background: #374151;
+      border-color: #4b5563;
+      color: #e5e7eb;
+    }
+
+    .flag {
+      border-radius: 4px;
+      padding: 2px 4px;
+      font-weight: 600;
+      cursor: help;
+      transition: all 0.15s ease;
+      display: inline-block;
+    }
+
+    .flag:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+
+    .flag-exact {
+      background: rgba(239, 68, 68, 0.3);
+      color: #7f1d1d;
+      border-left: 3px solid #ef4444;
+    }
+
+    body.dark-mode .flag-exact {
+      color: #fecaca;
+    }
+
+    .flag-fuzzy {
+      background: rgba(245, 158, 11, 0.3);
+      color: #78350f;
+      border-left: 3px solid #f59e0b;
+    }
+
+    body.dark-mode .flag-fuzzy {
+      color: #fde047;
+    }
+
+    .flag-custom {
+      background: rgba(59, 130, 246, 0.3);
+      color: #1e3a8a;
+      border-left: 3px solid #3b82f6;
+    }
+
+    body.dark-mode .flag-custom {
+      color: #93c5fd;
+    }
+
+    .matches-list {
+      margin-top: 20px;
+      background: var(--light-bg);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    body.dark-mode .matches-list {
+      background: #374151;
+    }
+
+    .match-item {
+      padding: 10px;
+      margin-bottom: 8px;
+      background: white;
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    body.dark-mode .match-item {
+      background: #4b5563;
+      color: #d1d5db;
+    }
+
+    .match-item.exact { border-color: var(--danger); }
+    .match-item.fuzzy { border-color: var(--warning); }
+    .match-item.custom { border-color: var(--primary); }
+
+    .match-token {
+      font-weight: 600;
+      font-family: 'Courier New', monospace;
+    }
+
+    .match-type {
+      background: rgba(0,0,0,0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--success);
+      color: white;
+      padding: 14px 20px;
+      border-radius: 8px;
+      box-shadow: var(--card-shadow);
+      animation: slideIn 0.3s ease;
+      z-index: 1000;
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    .theme-toggle {
+      width: 50px;
+      height: 28px;
+      background: #e5e7eb;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.3s ease;
+    }
+
+    body.dark-mode .theme-toggle {
+      background: #4b5563;
+    }
+
+    .theme-toggle::before {
+      content: '☀️';
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      font-size: 18px;
+    }
+
+    body.dark-mode .theme-toggle::before {
+      content: '🌙';
+      left: 26px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 20px; }
+      h1 { font-size: 1.8em; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      header { flex-direction: column; gap: 15px; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🛡️ Spam Detector</h1>
+    <div class="controls">
+      <button class="btn btn-secondary" id="darkModeToggle" title="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <p style="margin-bottom: 20px; color: #6b7280;">
+    Type or paste a message below — exact spam tokens and fuzzy matches will be detected and highlighted with advanced analysis.
+  </p>
+
+  <div class="textarea-wrapper">
+    <label for="input">Message to Check:</label>
+    <textarea id="input" placeholder="Type your message here...">This is a test message. Get free money now!!! Visit my site: spamword</textarea>
+  </div>
+
+  <div class="action-buttons">
+    <button id="check" class="btn btn-primary">✓ Check Message</button>
+    <button id="clear" class="btn btn-secondary">🗑️ Clear</button>
+    <button id="copy-result" class="btn btn-secondary">📋 Copy Result</button>
+    <button id="download" class="btn btn-secondary">⬇️ Download</button>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card danger">
+      <div class="stat-label">Spam Score</div>
+      <div class="stat-value" id="score">0</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="scoreBar" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="stat-card warning">
+      <div class="stat-label">Total Matches</div>
+      <div class="stat-value" id="count">0</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="countBar" style="width: 0%"></div>
+      </div>
+    </div>
+    <div class="stat-card success">
+      <div class="stat-label">Message Length</div>
+      <div class="stat-value" id="length">0</div>
+      <div style="font-size: 11px; margin-top: 6px; opacity: 0.8;">characters</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Risk Level</div>
+      <div class="risk-badge" id="riskBadge">CLEAN</div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="riskBar" style="width: 0%; background: var(--success);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NEW: Risk Gauge and Algorithm Breakdown -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 25px 0;">
+    <!-- Risk Gauge -->
+    <div class="insight-card">
+      <div class="result-title">⚠️ Risk Assessment</div>
+      <div class="risk-gauge" id="riskGauge">
+        <div class="gauge-needle" id="gaugeNeedle" style="transform: rotate(0deg);"></div>
+        <div class="gauge-labels">
+          <span>Safe</span>
+          <span>Medium</span>
+          <span>High</span>
+          <span>Critical</span>
+        </div>
+      </div>
+      <div id="riskDescription" style="text-align: center; margin-top: 12px; font-size: 13px; color: #666;">
+        No analysis yet
+      </div>
+    </div>
+
+    <!-- Algorithm Breakdown -->
+    <div class="insight-card">
+      <div class="result-title">🔍 Algorithm Breakdown</div>
+      <div id="algorithmBreakdown" style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="text-align: center; color: #999; padding: 20px; font-size: 13px;">
+          Run a check to see algorithm results
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-section">
+    <div class="result-title">📊 Analysis Result:</div>
+    <div id="out">No analysis yet. Enter text and click "Check Message".</div>
+  </div>
+
+  <div class="matches-list" id="matchesContainer" style="display: none;">
+    <div class="result-title">🎯 Detected Issues:</div>
+    <div id="matchesList"></div>
+  </div>
+
+  <!-- NEW: Smart Suggestions Panel -->
+  <div id="suggestionsPanel" style="display: none; margin-top: 25px;">
+    <div class="result-title">💡 Smart Suggestions</div>
+    <div id="suggestionsContainer"></div>
+  </div>
+
+  <!-- NEW: Text Health Score -->
+  <div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      📈 Text Health Metrics
+      <span class="chevron">▼</span>
+    </div>
+    <div class="collapsible-content">
+      <div id="healthMetrics" style="padding: 0;"></div>
+    </div>
+  </div>
+
+  <!-- NEW: Word Frequency Analysis -->
+  <div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      📊 Word Frequency Analysis
+      <span class="chevron">▼</span>
+    </div>
+    <div class="collapsible-content">
+      <div id="wordFrequency" style="padding: 0;"></div>
+    </div>
+  </div>
+
+  <!-- NEW: Pattern Analysis -->
+  <div class="collapsible-section">
+    <div class="collapsible-header" onclick="toggleCollapsible(this)">
+      🔐 Pattern & Obfuscation Detection
+      <span class="chevron">▼</span>
+    </div>
+    <div class="collapsible-content">
+      <div id="patternAnalysis" style="padding: 0;"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

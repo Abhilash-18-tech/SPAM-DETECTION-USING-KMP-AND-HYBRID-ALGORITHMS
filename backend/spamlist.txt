@@ -1,0 +1,239 @@
+spamword,1.0
+buy now,0.8
+free money,1.0
+viagra,1.2
+click here,0.7
+visit my site,0.6
+subscribe now,0.5
+limited time,0.9
+act now,0.8
+urgent,0.7
+winner,0.9
+congratulations,0.6
+claim prize,1.0
+click link,0.8
+verify account,0.8
+confirm identity,0.8
+update payment,0.9
+suspicious activity,0.7
+unusual activity,0.7
+reset password,0.6
+confirm password,0.8
+verify email,0.7
+validate account,0.8
+casino,1.0
+lottery,1.0
+inheritance,1.1
+nigerian prince,1.5
+free gift,0.8
+free sample,0.7
+work from home,0.9
+earn money,0.9
+make money fast,1.0
+guaranteed,0.7
+no credit check,0.9
+instant approval,0.8
+unsecured loan,0.8
+payday loan,0.9
+debt relief,0.8
+refinance,0.6
+mortgage,0.5
+weight loss,0.8
+diet pill,0.9
+lose weight,0.7
+fat burner,0.8
+muscle gain,0.7
+enlargement,1.2
+enhancement,0.8
+miracle,0.8
+cure,0.7
+remedy,0.6
+pharmaceutical,0.6
+medication,0.5
+prescription,0.5
+pharmacy,0.5
+pharma,0.6
+discount,0.4
+sale,0.3
+offer,0.3
+deal,0.3
+promo,0.4
+coupon,0.3
+save now,0.6
+exclusive offer,0.5
+limited stock,0.6
+hurry,0.6
+last chance,0.8
+act fast,0.7
+don't miss,0.7
+unsubscribe here,0.4
+unsubscribe,0.3
+remove me,0.3
+stop emails,0.3
+contact us,0.2
+email us,0.2
+call now,0.6
+get started,0.4
+sign up,0.3
+register,0.3
+join now,0.4
+apply now,0.5
+start free,0.5
+free trial,0.5
+no strings attached,0.7
+no obligation,0.6
+risk free,0.5
+money back,0.4
+satisfaction guaranteed,0.5
+no hidden fees,0.6
+hidden charges,0.7
+terms and conditions,0.2
+privacy policy,0.1
+shipping,0.2
+delivery,0.2
+order,0.2
+purchase,0.2
+credit card,0.3
+bank account,0.4
+social security,0.8
+ssn,0.9
+account number,0.7
+routing number,0.8
+swift code,0.8
+iban,0.7
+wire transfer,0.5
+transfer money,0.4
+send money,0.3
+bitcoin,0.6
+crypto,0.5
+ethereum,0.6
+payment,0.2
+invoice,0.2
+receipt,0.2
+transaction,0.2
+balance,0.2
+statement,0.2
+dear friend,0.8
+dear sir,0.7
+dear customer,0.6
+hello,0.1
+hi there,0.1
+greetings,0.1
+dear valued,0.6
+dear beloved,0.7
+best regards,0.1
+sincerely,0.1
+thank you,0.1
+regards,0.1
+cheers,0.1
+best wishes,0.1
+you won,1.1
+you have won,1.2
+congratulations you won,1.3
+you are a winner,1.1
+claim your prize,1.0
+claim your reward,0.9
+you have been selected,1.0
+you have been chosen,0.9
+you are eligible,0.8
+you qualified,0.8
+you are the lucky winner,1.3
+you won the lottery,1.4
+you won the jackpot,1.4
+claim your winnings,1.0
+your prize awaits,1.0
+collect your reward,0.9
+your account has been compromised,1.0
+your account is at risk,0.9
+your account requires verification,0.9
+verify your identity now,0.9
+click to verify,0.9
+confirm your details,0.8
+update your information,0.8
+update your account,0.8
+you must act immediately,1.0
+immediate action required,1.0
+act immediately,0.9
+this offer expires,0.8
+offer expires today,0.9
+expires in 24 hours,0.9
+only today,0.7
+today only,0.7
+limited spots available,0.8
+only 3 left,0.8
+stock running out,0.8
+hurry before it's gone,0.8
+final call,0.8
+last opportunity,0.8
+one time offer,0.8
+exclusive deal,0.7
+special offer,0.5
+flash sale,0.6
+mega sale,0.7
+clearance sale,0.6
+going out of business,0.7
+bankruptcy sale,0.7
+steal this deal,0.7
+too good to pass up,0.7
+unbelievable price,0.8
+incredible savings,0.7
+huge discount,0.7
+massive savings,0.7
+you won't believe this,0.7
+it's unreal,0.6
+amazing offer,0.6
+fantastic deal,0.6
+incredible offer,0.6
+best price guarantee,0.5
+price match,0.4
+compare prices,0.3
+click for details,0.7
+read more,0.2
+learn more,0.2
+find out more,0.2
+discover more,0.2
+see details,0.2
+view details,0.2
+get details,0.2
+full details,0.2
+complete details,0.2
+more information,0.2
+call us now,0.6
+call today,0.6
+phone us,0.5
+contact immediately,0.8
+contact urgently,0.8
+reach out now,0.6
+message us,0.3
+text us,0.3
+whatsapp us,0.4
+email immediately,0.7
+respond immediately,0.8
+reply now,0.7
+reply immediately,0.8
+respond now,0.7
+respond quickly,0.7
+quick response,0.6
+fast response,0.6
+time sensitive,0.8
+urgent response needed,0.9
+please respond,0.4
+please reply,0.4
+please contact,0.3
+please call,0.4
+please email,0.3
+must respond,0.8
+must reply,0.8
+must contact,0.8
+must call,0.8
+you must act,0.9
+you must respond,0.9
+do not delay,0.9
+don't delay,0.9
+no delays,0.8
+act without delay,0.9
+without further delay,0.8
+as soon as possible,0.5
+asap,0.6
+immediately,0.4
+urgent,0.7
